@@ -1,0 +1,60 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.6'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.kafka.stream'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+
+	// ================================
+	// Spring Boot Core
+	// ================================
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// ================================
+	// Kafka + Kafka Streams
+	// ================================
+	implementation 'org.springframework.kafka:spring-kafka'
+	implementation 'org.apache.kafka:kafka-streams'
+
+	// ================================
+	// JSON (for event parsing)
+	// ================================
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+	// ================================
+	// Lombok (optional)
+	// ================================
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// ================================
+	// Testing
+	// ================================
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	// Kafka Streams testing (VERY IMPORTANT)
+	testImplementation 'org.apache.kafka:kafka-streams-test-utils'
+
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

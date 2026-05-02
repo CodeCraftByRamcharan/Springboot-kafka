@@ -1,0 +1,114 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- ===================================================== -->
+	<!-- Spring Boot Parent (Manages dependency versions)      -->
+	<!-- ===================================================== -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<!-- Use stable version for Kafka ecosystem -->
+		<version>3.3.2</version>
+		<relativePath/>
+	</parent>
+
+	<!-- ===================================================== -->
+	<!-- Project Info                                          -->
+	<!-- ===================================================== -->
+	<groupId>com.kafka.producer</groupId>
+	<artifactId>springboot-kafka-producer</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>springboot-kafka-producer</name>
+	<description>Kafka Producer using Spring Boot</description>
+
+	<!-- ===================================================== -->
+	<!-- Java Version                                          -->
+	<!-- ===================================================== -->
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+
+	<!-- ===================================================== -->
+	<!-- Dependencies                                          -->
+	<!-- ===================================================== -->
+	<dependencies>
+
+		<!-- 🌐 REST APIs (Controller layer) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- 🔥 Kafka Integration (MOST IMPORTANT) -->
+		<dependency>
+			<groupId>org.springframework.kafka</groupId>
+			<artifactId>spring-kafka</artifactId>
+		</dependency>
+
+		<!-- 🧾 JSON support (usually included, but explicit is okay) -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+
+		<!-- ⚡ Lombok (reduces boilerplate like getters/setters) -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- 🧪 Testing -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- 🧪 Kafka Test Utilities (very useful later) -->
+		<dependency>
+			<groupId>org.springframework.kafka</groupId>
+			<artifactId>spring-kafka-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<!-- ===================================================== -->
+	<!-- Build Plugins                                         -->
+	<!-- ===================================================== -->
+	<build>
+		<plugins>
+
+			<!-- 🚀 Spring Boot Plugin (for packaging & running) -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+
+			<!-- ⚙️ Compiler Plugin (Java 21 + Lombok support) -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>21</source>
+					<target>21</target>
+
+					<!-- Enable Lombok annotation processing -->
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>

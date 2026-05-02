@@ -1,0 +1,30 @@
+spring:
+  kafka:
+    bootstrap-servers: bootstrapserver
+
+    client-id: ccloud-springboot-producer
+
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+
+      sasl.jaas.config: >
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        username='value'
+        password='value';
+
+      session.timeout.ms: 45000
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      # Reliability
+      acks: all
+      retries: 3
+
+      # Performance (batching)
+      linger-ms: 5
+      batch-size: 16384
+
+app.kafka.topic:  kafka_confluent_topic_1

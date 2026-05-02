@@ -1,0 +1,136 @@
+spring:
+
+  kafka:
+
+    # =========================================================
+    # KAFKA CLUSTER CONNECTION
+    # =========================================================
+    # This is the Confluent Cloud bootstrap server.
+    # All producers, consumers, and Kafka Streams connect here.
+    bootstrap-servers: bootstrapserver
+
+    # Client ID is used to identify this application in Kafka logs/metrics
+    client-id: ccloud-springboot-app
+
+    # =========================================================
+    # SECURITY CONFIGURATION (Confluent Cloud - SASL_SSL)
+    # =========================================================
+    properties:
+
+      # SSL + SASL authentication required for Confluent Cloud
+      security.protocol: SASL_SSL
+
+      # Authentication mechanism used by Confluent Cloud
+      sasl.mechanism: PLAIN
+
+      # JAAS config contains credentials for authentication
+      sasl.jaas.config: >
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        username='value'
+        password='value';
+
+      # Session timeout for broker connection health check
+      session.timeout.ms: 45000
+
+    # =========================================================
+    # PRODUCER CONFIGURATION
+    # =========================================================
+    producer:
+
+      # Serializer for Kafka message key
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+      # Serializer for Kafka message value (JSON format)
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      # -------------------------
+      # RELIABILITY SETTINGS
+      # -------------------------
+
+      # acks=all ensures highest durability
+      # Leader waits for all in-sync replicas before acknowledging write
+      acks: all
+
+      # Number of retry attempts if send fails
+      retries: 3
+
+      # -------------------------
+      # PERFORMANCE OPTIMIZATION
+      # -------------------------
+
+      # Time to wait before sending batch (improves throughput)
+      linger-ms: 5
+
+      # Batch size for grouping messages before sending
+      batch-size: 16384
+
+    # =========================================================
+    # CONSUMER CONFIGURATION (used internally by Kafka Streams)
+    # =========================================================
+    consumer:
+
+      # Consumer group ID used for tracking offsets
+      group-id: kafka-streams-group
+
+      # Behavior when no previous offset is found:
+      # earliest → start from beginning of topic
+      # latest → start from new messages only
+      auto-offset-reset: earliest
+
+      # Deserializer for message key
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+      # Deserializer for message value (JSON)
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+
+        # Allow deserialization of all packages (use carefully in prod)
+        spring.json.trusted.packages: "*"
+
+    # =========================================================
+    # KAFKA STREAMS CONFIGURATION
+    # =========================================================
+    streams:
+
+      # Unique application ID for Kafka Streams
+      # IMPORTANT: defines internal state stores and consumer group
+      application-id: finance-streams-app
+
+      properties:
+
+        # Delivery guarantee
+        # at_least_once → default safe option
+        # exactly_once_v2 → strict consistency (slower)
+        processing.guarantee: at_least_once
+
+        # Number of threads for parallel stream processing
+        num.stream.threads: 3
+
+# =========================================================
+# APPLICATION-SPECIFIC TOPICS (CUSTOM CONFIG)
+# =========================================================
+app:
+
+  kafka:
+
+    # INPUT TOPIC (source of all Kafka Streams processing)
+    input-topic: kafka_confluent_topic_2
+
+    # =========================================================
+    # OUTPUT TOPICS (results from stream processing)
+    # =========================================================
+
+    output:
+
+      # Stream-table join output (enriched data)
+      enriched-transactions: enriched-transactions
+
+      # Filtered high-value transactions (> threshold rule)
+      high-value-transactions: high-value-transactions_
+
+      # Aggregation output (count per user)
+      user-transaction-count: user-transaction-count_
+
+      # Windowed aggregation output (time-based analytics)
+      windowed-transactions: windowed-transactions
